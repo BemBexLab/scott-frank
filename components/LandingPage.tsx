@@ -446,14 +446,14 @@ const LandingPage = () => {
         <h1 className={styles.title}>Welcome to Kael&apos;s Adventure</h1>
         <p className={styles.subtitle}>An ocean-sized story awaits you</p>
 
-        <button type="button" className={styles.cta}>
-          <Link href="https://midnightblue-jay-785427.hostingersite.com/">
+        <Link href="https://midnightblue-jay-785427.hostingersite.com/">
+          <button type="button" className={styles.cta}>
             <span className={styles.playIcon} aria-hidden="true">
               <span className={styles.playTriangle} />
             </span>
             <span>Enter &amp; Play Music</span>
-          </Link>
-        </button>
+          </button>
+        </Link>
       </div>
     </section>
   );
