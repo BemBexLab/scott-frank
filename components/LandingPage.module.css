@@ -158,6 +158,7 @@
 
 .content {
   position: relative;
+  pointer-events: none;
   z-index: 1;
   width: min(100%, 64rem);
   padding: 2rem 1.5rem 4rem;

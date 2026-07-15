@@ -10,6 +10,8 @@ import {
 
 import styles from "./LandingPage.module.css";
 import Link from "next/link";
+import Image from "next/image";
+import { motion } from "motion/react";
 
 const bubbles = [
   {
@@ -442,18 +444,71 @@ const LandingPage = () => {
       </div>
 
       <div className={styles.content}>
-        <p className={styles.brand}>Scott Frank</p>
-        <h1 className={styles.title}>Welcome to Kael&apos;s Adventure</h1>
-        <p className={styles.subtitle}>An ocean-sized story awaits you</p>
+        {/* <p
+          className='m-0 text-[clamp(3.5rem,18vw,5rem)] leading-[0.92] text-white [text-shadow:0_6px_22px_rgba(3,22,41,0.22)] sm:text-[clamp(4rem,8vw,7rem)]'
+          style={{
+            fontFamily:
+              '"Snell Roundhand", "Apple Chancery", "URW Chancery L", "Lucida Calligraphy", cursive',
+          }}
+        >
+          Scott Frank
+        </p> */}
+        <motion.div
+          className="mx-auto w-fit"
+          animate={{ y: [0, -18, 0] }}
+          transition={{
+            duration: 3.2,
+            repeat: Number.POSITIVE_INFINITY,
+            ease: "easeInOut",
+          }}
+        >
+          <motion.div
+            animate={{ rotate: [0, 3, 0] }}
+            transition={{
+              duration: 3.2,
+              repeat: Number.POSITIVE_INFINITY,
+              ease: "easeInOut",
+            }}
+            style={{ transformOrigin: "100% 50%" }}
+          >
+            <Image
+              src="/logo-white.webp"
+              width={500}
+              height={500}
+              alt="Picture of the author"
+              className="mx-auto"
+            />
+          </motion.div>
+        </motion.div>
+        <h1 className="fredoka mt-3 text-[clamp(2rem,10vw,3rem)] font-medium leading-[1.06] tracking-[-0.04em] text-white [text-shadow:0_4px_18px_rgba(2,20,35,0.16)]">
+          Welcome to Kael&apos;s Adventure
+        </h1>
+        <p className="mt-4 nunito text-xl leading-[1.5] text-[#d7cab7] sm:mt-[1.4rem]">
+          An ocean-sized story awaits you
+        </p>
 
-        <Link href="https://midnightblue-jay-785427.hostingersite.com/">
-          <button type="button" className={styles.cta}>
-            <span className={styles.playIcon} aria-hidden="true">
-              <span className={styles.playTriangle} />
+        <motion.div
+          className="mt-9 inline-block w-full max-w-[21rem] sm:w-auto"
+          animate={{ scale: [1, 1.04, 1] }}
+          transition={{
+            duration: 2.4,
+            repeat: Number.POSITIVE_INFINITY,
+            ease: "easeInOut",
+          }}
+        >
+          <Link
+            href="/home"
+            className="pointer-events-auto inline-flex w-full max-w-[21rem] items-center justify-center gap-[0.85rem] rounded-full bg-linear-to-b from-[#ff8256] to-[#ff6641] px-[1.6rem] py-[1.15rem] text-[clamp(1rem,1.6vw,1.45rem)] font-bold tracking-[-0.01em] text-white shadow-[0_20px_32px_rgba(255,109,70,0.22),0_8px_24px_rgba(255,146,88,0.18),inset_0_1px_0_rgba(255,255,255,0.35)] transition-[transform,box-shadow,filter] duration-180 ease-[ease] hover:-translate-y-0.5 hover:saturate-105 hover:shadow-[0_24px_34px_rgba(255,109,70,0.24),0_10px_24px_rgba(255,146,88,0.22),inset_0_1px_0_rgba(255,255,255,0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/90 sm:w-auto"
+          >
+            <span
+              className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white text-[#ff6a44] shadow-[0_2px_10px_rgba(255,255,255,0.3)] sm:h-[1.6rem] sm:w-[1.6rem]"
+              aria-hidden="true"
+            >
+              <span className="ml-[0.12rem] h-0 w-0 border-y-[0.34rem] border-y-transparent border-l-[0.52rem] border-l-current" />
             </span>
-            <span>Enter &amp; Play Music</span>
-          </button>
-        </Link>
+            <span className="fredoka">Enter &amp; Play Music</span>
+          </Link>
+        </motion.div>
       </div>
     </section>
   );
